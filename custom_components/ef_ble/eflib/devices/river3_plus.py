@@ -19,6 +19,7 @@ class Device(river3.Device):
     battery_level_main = pb_field(river3.pb.bms_batt_soc)
 
     led_mode = pb_field(river3.pb.led_mode, LedMode.from_value)
+    pcs_fan_level = pb_field(river3.pb.pcs_fan_level)
 
     async def set_led_mode(self, state: LedMode):
         await self._send_config_packet(pr705_pb2.ConfigWrite(cfg_led_mode=state.value))
